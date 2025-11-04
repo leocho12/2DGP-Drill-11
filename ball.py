@@ -39,6 +39,7 @@ class Ball:
             game_world.remove_object(self)
         elif group == 'grass:ball':
             self.stopped = True
+            self.thrown=False
         elif group == 'zombie:ball':
             if isinstance(other, Ball) and getattr(other, 'thrown', False):
                 game_world.remove_object(self)
