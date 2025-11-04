@@ -73,6 +73,9 @@ class Zombie:
                     self.y-=50
                 elif self.hit>=2:
                     game_world.remove_object(self)
+        if group=='zombie:boy':
+            game_framework.quit()
+            return
 
 
 
