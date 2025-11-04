@@ -56,7 +56,7 @@ class Zombie:
             Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, 200, 200)
         draw_rectangle(*self.get_bb())
 
-    def handle_event(self, group,event):
+    def handle_collision(self, group,other):
         if group == 'zombie:ball':
             game_world.remove_object(self)
 
