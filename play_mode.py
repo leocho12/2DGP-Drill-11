@@ -24,6 +24,7 @@ def handle_events():
 def init():
     global boy
     global balls
+    global zombies
 
     grass = Grass()
     game_world.add_object(grass, 0)
