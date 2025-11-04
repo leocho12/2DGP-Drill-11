@@ -15,6 +15,7 @@ class Ball:
         self.xv = throwin_speed * math.cos(math.radians(throwin_angle))  # m/s
         self.yv = abs(throwin_speed * math.sin(math.radians(throwin_angle)))   # m/s
         self.stopped = True if throwin_speed == 0.0 else False
+        self.thrown=False
 
     def draw(self):
         self.image.draw(self.x, self.y)
@@ -39,4 +40,5 @@ class Ball:
         elif group == 'grass:ball':
             self.stopped = True
         elif group == 'zombie:ball':
-            game_world.remove_object(self)
+            if isinstance(other, Ball) and getattr(other, 'thrown', False):
+                game_world.remove_object(self)

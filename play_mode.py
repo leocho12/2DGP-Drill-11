@@ -44,9 +44,13 @@ def init():
     for ball in balls:
         game_world.add_collision_pair('boy:ball',None,ball)
     # 좀비와 공 사이의 충돌 검사가 필요하다는 정보 추가
-    game_world.add_collision_pair('zombie:ball', zombies, None)
+    game_world.add_collision_pair('zombie:ball', None, None)
     for zombie in zombies:
-        game_world.add_collision_pair('zombie:ball', None, balls)
+        game_world.add_collision_pair('zombie:ball', zombie, None)
+    for ball in balls:
+        game_world.add_collision_pair('zombie:ball', None, ball)
+
+
 
 def update():
     game_world.update()

@@ -176,6 +176,7 @@ class Boy:
         if self.ball_count > 0:
             self.ball_count -= 1
             ball = Ball(self.x+self.face_dir*40, self.y+100, self.face_dir * 15)
+            ball.thrown = True
             game_world.add_object(ball, 1)
             game_world.add_collision_pair('grass:ball',None,ball)
             game_world.add_collision_pair('boy:ball',None,ball)
